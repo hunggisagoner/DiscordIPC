@@ -3,28 +3,19 @@
 Pure Java 17 library for talking to a locally running Discord client without JNI, plus a small
 HTTP-based "social layer". Fork of [MeteorDevelopment/discord-ipc](https://github.com/MeteorDevelopment/discord-ipc).
 
-## Gradle (GitHub Packages)
-
-Add GitHub Packages as a repository. Set `GITHUB_ACTOR` to your GitHub username and
-`GITHUB_TOKEN` to a personal access token with `read:packages` access.
+## Gradle (JitPack)
 
 ```groovy
 repositories {
-    maven {
-        url = uri("https://maven.pkg.github.com/hunggisagoner/DiscordIPC")
-        credentials {
-            username = System.getenv("GITHUB_ACTOR")
-            password = System.getenv("GITHUB_TOKEN")
-        }
-    }
+    maven { url = uri("https://jitpack.io") }
 }
 dependencies {
-    implementation "com.github.hunggisagoner:discord-ipc:1.0"
+    implementation "com.github.hunggisagoner:DiscordIPC:v1.0"
     implementation "com.google.code.gson:gson:2.10.1" // not bundled
 }
 ```
 
-The `publish` workflow publishes to GitHub Packages when a `v*` tag is pushed.
+JitPack builds the library when a version tag is requested. See the [v1.0 build](https://jitpack.io/#hunggisagoner/DiscordIPC/v1.0).
 
 ## Usage
 See `example/src/main/java/example/Main.java`. Social layer:

@@ -1,4 +1,4 @@
-name: Publish to GitHub Packages
+name: Build release
 
 on:
   push:
@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 jobs:
   publish:
@@ -18,8 +17,5 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Publish package
-        run: bash ./gradlew publish
-        env:
-          GITHUB_ACTOR: ${{ github.actor }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build package
+        run: bash ./gradlew build
